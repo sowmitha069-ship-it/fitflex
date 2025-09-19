@@ -1,0 +1,58 @@
+Welcome to FitFlex - Your Personal Fitness Companion!
+
+Enter your name: Ajay
+
+Menu:
+1. Add Workout
+2. Set Fitness Goal
+3. Show Summary
+4. Suggest Exercise
+5. Exit
+Choose an option: 1
+Workout type (e.g., Running, Yoga): Running
+Duration in minutes: 30
+Calories burned: 300
+Workout added: Running for 30 minutes.
+
+Menu:
+1. Add Workout
+2. Set Fitness Goal
+3. Show Summary
+4. Suggest Exercise
+5. Exit
+Choose an option: 1
+Workout type (e.g., Running, Yoga): Yoga
+Duration in minutes: 45
+Calories burned: 150
+Workout added: Yoga for 45 minutes.
+
+Menu:
+1. Add Workout
+2. Set Fitness Goal
+3. Show Summary
+4. Suggest Exercise
+5. Exit
+Choose an option: 3
+
+Summary for Ajay:
+Total Workouts: 2
+Total Duration: 75 minutes
+Total Calories Burned: 450
+
+Menu:
+1. Add Workout
+2. Set Fitness Goal
+3. Show Summary
+4. Suggest Exercise
+5. Exit
+Choose an option: 4
+Suggestion: Great! How about strength training or HIIT today?
+
+Menu:
+1. Add Workout
+2. Set Fitness Goal
+3. Show Summary
+4. Suggest Exercise
+5. Exit
+Choose an option: 5
+Goodbye! Stay fit and healthy!

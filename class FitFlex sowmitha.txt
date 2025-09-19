@@ -1,0 +1,73 @@
+class FitFlex:
+    def __init__(self, user_name):
+        self.user_name = user_name
+        self.workouts = []  # Store workouts as dicts: {type, duration, calories}
+        self.goals = {}
+
+    def add_workout(self, workout_type, duration_min, calories_burned):
+        workout = {
+            "type": workout_type,
+            "duration_min": duration_min,
+            "calories_burned": calories_burned
+        }
+        self.workouts.append(workout)
+        print(f"Workout added: {workout_type} for {duration_min} minutes.")
+
+    def set_goal(self, goal_name, target_value):
+        self.goals[goal_name] = target_value
+        print(f"Goal set: {goal_name} = {target_value}")
+
+    def show_summary(self):
+        total_duration = sum(w['duration_min'] for w in self.workouts)
+        total_calories = sum(w['calories_burned'] for w in self.workouts)
+        print(f"\nSummary for {self.user_name}:")
+        print(f"Total Workouts: {len(self.workouts)}")
+        print(f"Total Duration: {total_duration} minutes")
+        print(f"Total Calories Burned: {total_calories}")
+
+    def suggest_exercise(self):
+        # Simple logic to suggest an exercise based on total calories burned
+        total_calories = sum(w['calories_burned'] for w in self.workouts)
+        if total_calories < 200:
+            suggestion = "Try some light cardio like walking or cycling."
+        elif total_calories < 500:
+            suggestion = "Great! How about strength training or HIIT today?"
+        else:
+            suggestion = "You're on fire! Keep it up with mixed routines."
+        print(f"Suggestion: {suggestion}")
+
+def main():
+    print("Welcome to FitFlex - Your Personal Fitness Companion!\n")
+    user_name = input("Enter your name: ")
+    fitflex = FitFlex(user_name)
+
+    while True:
+        print("\nMenu:")
+        print("1. Add Workout")
+        print("2. Set Fitness Goal")
+        print("3. Show Summary")
+        print("4. Suggest Exercise")
+        print("5. Exit")
+        choice = input("Choose an option: ")
+
+        if choice == '1':
+            w_type = input("Workout type (e.g., Running, Yoga): ")
+            duration = int(input("Duration in minutes: "))
+            calories = int(input("Calories burned: "))
+            fitflex.add_workout(w_type, duration, calories)
+        elif choice == '2':
+            goal = input("Goal name (e.g., Weekly Steps, Weight Loss): ")
+            target = input("Target value: ")
+            fitflex.set_goal(goal, target)
+        elif choice == '3':
+            fitflex.show_summary()
+        elif choice == '4':
+            fitflex.suggest_exercise()
+        elif choice == '5':
+            print("Goodbye! Stay fit and healthy!")
+            break
+        else:
+            print("Invalid choice, please try again.")
+
+if __name__ == "__main__":
+    main()
